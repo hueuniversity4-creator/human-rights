@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>بوابة حقوق الإنسان — Human Rights Portal</title>
+  <meta name="description" content="موقع توعوي عن حقوق الإنسان - موارد، منظمات، حلول، قصص نجاح، وإمكانيات للمشاركة.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕊️</text></svg>">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --bg1:#0a0f1f;
+      --bg2:#1a2238;
+      --card:#0f1724;
+      --accent:#38bdf8;
+      --muted:#a8b3c7;
+      --text:#e6eef8;
+      --glass: rgba(255,255,255,0.04);
+      --success:#22c55e;
+      --danger:#ef4444;
+    }
+    [data-theme="light"]{
+      --bg1:#f6fbff;
+      --bg2:#eaf4ff;
+      --card:#ffffff;
+      --accent:#0ea5e9;
+      --muted:#445566;
+      --text:#0b1220;
+      --glass: rgba(11,18,32,0.04);
+    }
+
+    *{box-sizing:border-box;font-family: 'Poppins', sans-serif; scroll-behavior:smooth}
+    html,body{margin:0;padding:0;background:linear-gradient(120deg,var(--bg1),var(--bg2));color:var(--text);min-height:100%;width:100%;overflow-x:hidden;}
+    header{position:sticky;top:0;z-index:999;background:var(--glass);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0;font-size:18px}
+    nav{display:flex;gap:8px;align-items:center}
+    nav button{background:rgba(255,255,255,0.03);border:0;padding:8px 12px;border-radius:10px;color:var(--text);cursor:pointer}
+    nav button:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.3)}
+    .controls{display:flex;gap:8px;align-items:center}
+
+    .container{max-width:1100px;margin:20px auto;padding:0 18px;direction:rtl;text-align:right;}
+    .hero{padding:48px 0;text-align:center}
+    .hero h2{margin:0 0 8px;font-size:28px}
+    .muted{color:var(--muted);font-size:14px}
+
+    section.card{background:var(--card);padding:18px;border-radius:14px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.03)}
+    .two-cols{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+    @media (max-width:880px){.two-cols{grid-template-columns:1fr}}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .card-item{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card-item img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .card-item h3{margin:6px 0}
+    .small{font-size:13px}
+
+    /* Team */
+    .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .member{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;text-align:center;transition:transform .3s,box-shadow .3s}
+    .member:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.45)}
+    .avatar{width:100%;height:120px;border-radius:10px;object-fit:cover;margin-bottom:8px}
+
+    /* FAQ */
+    .faq-item{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    .faq-q{padding:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .faq-a{padding:12px;border-top:1px solid rgba(255,255,255,0.03);display:none}
+
+    /* Back to top */
+    #toTop{position:fixed;left:18px;bottom:18px;padding:10px 12px;border-radius:10px;border:0;background:var(--accent);color:#000;cursor:pointer;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+
+    /* Search */
+    .searchbar{display:flex;gap:8px;align-items:center}
+    .searchbar input{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text);outline:none}
+
+    /* Contact form */
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text);outline:none}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:600px){.form-row{grid-template-columns:1fr}}
+
+    /* News slider */
+    .slider{position:relative;overflow:hidden;border-radius:12px}
+    .slides{display:flex;flex-direction:row-reverse;transition:transform .8s ease}
+    .slide{min-width:100%;padding:12px;box-sizing:border-box}
+    .slider-controls{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 6px}
+    .sbtn{background:rgba(0,0,0,0.25);border:0;padding:8px;border-radius:8px;color:#fff;cursor:pointer}
+
+    /* small helpers */
+    a{color:var(--accent)}
+    footer{text-align:center;padding:22px 0;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,0.03);margin-top:20px}
+  </style>
+</head>
+<body data-theme="dark">
+
+  
+
+  <main>
+    <section id="home" class="hero container">
+      <h2>مرحبًا بك في بوابة حقوق الإنسان</h2>
+      <p class="muted">مورد شامل للتوعية، الدعم، والتواصل مع منظمات حقوقية عالمية — كل شيء داخل ملف واحد.</p>
+
+      <div style="margin-top:18px" class="card-item">
+        <div class="grid">
+          <div style="padding:12px">
+            <h3>مهمتنا</h3>
+            <p class="small">نشر الوعي بحقوق الإنسان، دعم الضحايا، وتمكين المجتمع المدني للعمل السلمي والقانوني.</p>
+            <p class="muted small">يمكنك التنقل عبر الأزرار أعلاه للوصول إلى الأقسام المختلفة.</p>
+          </div>
+          <div style="padding:12px">
+            <h3>ماذا يمكنك أن تفعل الآن؟</h3>
+            <ul class="small">
+              <li>اقرأ القصص والمصادر</li>
+              <li>تعرّف على المنظمات وتواصل معها</li>
+              <li>شارك وادعم الحملات المشروعة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </section>
+
+    <!-- Human Rights -->
+    <section id="hr" class="container card">
+      <h2>ما هي حقوق الإنسان؟</h2>
+      <div class="two-cols">
+        <div>
+          <p>حقوق الإنسان تشمل الحريات الأساسية والكرامة التي يجب أن يتمتع بها كل شخص. تشمل الحقوق المدنية، السياسية، الاقتصادية، الاجتماعية والثقافية.</p>
+          <p class="muted">تاريخيًا ارتبطت تطوراتها بالإعلان العالمي لحقوق الإنسان الصادر في 10 ديسمبر 1948.</p>
+
+          <h3>أمثلة عملية</h3>
+          <ul>
+            <li>الحق في الحياة والأمن.</li>
+            <li>الحق في حرية التعبير والتجمع.</li>
+            <li>الحق في محاكمة عادلة ووصول إلى العدالة.</li>
+          </ul>
+        </div>
+        <aside>
+          <img src="https://source.unsplash.com/collection/9587157/800x600" alt="human rights" class="avatar">
+          <div class="muted small">صورة رمزية للتضامن والكرامة الإنسانية.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Challenges -->
+    <section id="challenges" class="container card">
+      <h2>المشاكل والانتهاكات الشائعة</h2>
+      <div class="grid">
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?protest" alt="protest">
+          <h3>قمع حرية التعبير</h3>
+          <p class="small">الصحفيون والنشطاء قد يواجهون مضايقات واعتقالات في بعض البلدان.</p>
+        </div>
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?surveillance" alt="surveillance">
+          <h3>المراقبة الرقمية</h3>
+          <p class="small">تقنيات المراقبة قد تُستخدم لقمع المعارضة ومراقبة الحياة الخاصة للأفراد.</p>
+        </div>
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?discrimination" alt="discrimination">
+          <h3>التمييز</h3>
+          <p class="small">تمييز على أساس العرق أو الدين أو الجنس يؤثر على فرص التعليم والعمل.</p>
+        </div>
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?torture" alt="torture">
+          <h3>التعذيب وسوء المعاملة</h3>
+          <p class="small">ما زال في بعض الأماكن استخدام التعذيب كوسيلة لتحقيق الاعترافات.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions -->
+    <section id="solutions" class="container card">
+      <h2>الطرق والحلول المقترحة</h2>
+      <div class="grid">
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?legal,justice" alt="justice">
+          <h3>تقوية الإطار القانوني</h3>
+          <p class="small">تطوير قوانين تحمي الحقوق وضمان محاسبة المسؤولين.</p>
+        </div>
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?education" alt="education">
+          <h3>التعليم ورفع الوعي</h3>
+          <p class="small">برامج تعليمية في المدارس والمجتمعات لشرح الحقوق وطرق المطالبة بها.</p>
+        </div>
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?advocacy" alt="advocacy">
+          <h3>دعم المنظمات</h3>
+          <p class="small">تدريب وتمويل منظمات المجتمع المدني لتوثيق الانتهاكات وتقديم المساعدة.</p>
+        </div>
+      </div>
+
+      <!-- Statistics (Chart) -->
+      <div style="margin-top:18px">
+        <h3>بعض الإحصائيات العامة</h3>
+        <canvas id="statsChart" style="max-width:600px;background:transparent;border-radius:8px"></canvas>
+      </div>
+    </section>
+
+    <!-- Organizations -->
+    <section id="orgs" class="container card">
+      <h2>منظمات عالمية لحقوق الإنسان</h2>
+      <p class="muted">روابط رسمية وصفحات تواصل تساعدك على طلب الدعم أو الاطلاع على التقارير.</p>
+
+      <div class="grid">
+        <div class="card-item">
+          <h3>Amnesty International</h3>
+          <p class="small">منظمة رائدة في الدفاع عن حقوق الإنسان.</p>
+          <p><a href="https://www.amnesty.org" target="_blank">amnesty.org</a></p>
+        </div>
+        <div class="card-item">
+          <h3>Human Rights Watch</h3>
+          <p class="small">توثيق انتهاكات ومتابعة قضايا حرية التعبير والحقوق المدنية.</p>
+          <p><a href="https://www.hrw.org" target="_blank">hrw.org</a></p>
+        </div>
+        <div class="card-item">
+          <h3>UN Human Rights (OHCHR)</h3>
+          <p class="small">المكتب الأممي لحقوق الإنسان.</p>
+          <p><a href="https://www.ohchr.org" target="_blank">ohchr.org</a></p>
+        </div>
+        <div class="card-item">
+          <h3>International Committee of the Red Cross (ICRC)</h3>
+          <p class="small">دور إنساني مهم في النزاعات وحماية المدنيين.</p>
+          <p><a href="https://www.icrc.org" target="_blank">icrc.org</a></p>
+        </div>
+        <div class="card-item">
+          <h3>International Federation for Human Rights (FIDH)</h3>
+          <p class="small">شبكة دولية منظمات حقوقية تعمل على المساءلة.</p>
+          <p><a href="https://www.fidh.org" target="_blank">fidh.org</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section id="stories" class="container card">
+      <h2>قصص نجاح</h2>
+      <p class="muted">نماذج واقعية لنتائج إيجابية بعد حملات ودعم مجتمعي.</p>
+
+      <div class="grid">
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?victory,community" alt="story1">
+          <h3>إطلاق سراح مدافعين</h3>
+          <p class="small">قصة عن حملة ضغط دولية أدت لإطلاق سراح سجناء رأي.</p>
+        </div>
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?education,children" alt="story2">
+          <h3>تحسين وصول الأطفال إلى التعليم</h3>
+          <p class="small">مشروع تعليمي عزز التحاق الأطفال بالمدارس في مناطق محرومة.</p>
+        </div>
+        <div class="card-item">
+          <img src="https://source.unsplash.com/featured/?legal,reform" alt="story3">
+          <h3>صلاح قانوني مهم</h3>
+          <p class="small">تعديل تشريعي قلّل من الانتهاكات في قطاع معين.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Take Action -->
+    <section id="takeaction" class="container card">
+      <h2>كيف تساهم؟</h2>
+      <p class="muted">خطوات عملية يمكنك القيام بها لدعم حقوق الإنسان.</p>
+      <div class="grid">
+        <div class="card-item">
+          <h3>شارك المعرفة</h3>
+          <p class="small">انشر مقالات وتقارير موثوقة وشارك محتوى توعوي.</p>
+        </div>
+        <div class="card-item">
+          <h3>توقيع العرائض</h3>
+          <p class="small">اشترك في عرائض مؤسساتية معروفة لدعم قضايا محددة.</p>
+        </div>
+        <div class="card-item">
+          <h3>التطوع أو التبرع</h3>
+          <p class="small">ادعم منظمات محلية أو دولية مادياً أو عبر العمل التطوعي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="container card">
+      <h2>المصادر التعليمية</h2>
+      <p class="muted">روابط وملفات ومراجع للتعلم والتدريب.</p>
+      <ul>
+        <li><a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank">النص الكامل للإعلان العالمي لحقوق الإنسان</a></li>
+        <li><a href="https://www.amnesty.org/en/what-we-do/" target="_blank">أعمال ومنهجية العفو الدولية</a></li>
+        <li><a href="https://www.hrw.org" target="_blank">تقارير Human Rights Watch</a></li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container card">
+      <h2>الأسئلة الشائعة</h2>
+      <div class="grid">
+        <div class="faq-item">
+          <div class="faq-q">ما هو الإعلان العالمي لحقوق الإنسان؟ <span>+</span></div>
+          <div class="faq-a">هو وثيقة أصدرتها الأمم المتحدة في 10 ديسمبر 1948 تصف الحقوق الأساسية لكل إنسان.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">كيف أقدّم شكوى بخصوص انتهاك؟ <span>+</span></div>
+          <div class="faq-a">يمكن التواصل مع المنظمات المحلية أو الدولية، وجمع الأدلة والتوثيق ورفعها للمؤسسات المختصة.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">هل يمكنني التطوع عن بُعد؟ <span>+</span></div>
+          <div class="faq-a">نعم، العديد من المنظمات توفر فرص تطوع رقمي لإدارة حملات التوعية وجمع التبرعات.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="container card">
+      <h2>فريقنا</h2>
+      <p class="muted">فريق العمل الذي ساهم في الموقع.</p>
+      <div class="members">
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,1" alt="Hanen Nassar">
+          <strong>Hanen Nassar</strong>
+          <div class="small muted">منسقة المحتوى</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,2" alt="Abdallah Hossam">
+          <strong>Abdallah Hossam</strong>
+          <div class="small muted">مطور واجهة</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,3" alt="Rahma El_Hennawy">
+          <strong>Rahma El_Hennawy</strong>
+          <div class="small muted">باحثة</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,4" alt="Basma Mohamed">
+          <strong>Basma Mohamed</strong>
+          <div class="small muted">تصميم جرافيك</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,5" alt="Habiba Abo Lila">
+          <strong>Habiba Abo Lila</strong>
+          <div class="small muted">منسقة مشاريع</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,6" alt="Mohamed Soliman">
+          <strong>Mohamed Soliman</strong>
+          <div class="small muted">دعم فني</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,7" alt="Ahmed Khalil">
+          <strong>Ahmed Khalil</strong>
+          <div class="small muted">مطور برمجيات</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,8" alt="Hamdon Basher">
+          <strong>Hamdon Basher</strong>
+          <div class="small muted">باحث ميداني</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,9" alt="Abdelrahman Osama">
+          <strong>Abdelrahman Osama</strong>
+          <div class="small muted">محلل بيانات</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,10" alt="Basmala Mostafa">
+          <strong>Basmala Mostafa</strong>
+          <div class="small muted">علاقات عامة</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,11" alt="Habiba Mohamed">
+          <strong>Habiba Mohamed</strong>
+          <div class="small muted">مترجمة</div>
+        </div>
+        <div class="member">
+          <img class="avatar" src="https://source.unsplash.com/400x300/?person,portrait,12" alt="Nedal El Khatib">
+          <strong>Nedal El Khatib</strong>
+          <div class="small muted">منسق محتوى</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container card">
+      <h2>اتصل بنا</h2>
+      <p class="muted">أرسل لنا رسالة وسنرد عليك — النموذج التالي يحفظ بياناتك محليًا على جهاز المستخدم (نسخة demo).</p>
+
+      <form id="contactForm" class="card-item" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <input id="name" placeholder="الاسم" required>
+          <input id="email" type="email" placeholder="البريد الإلكتروني" required>
+        </div>
+        <div style="margin-top:10px">
+          <input id="subject" placeholder="الموضوع">
+        </div>
+        <div style="margin-top:10px">
+          <textarea id="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+          <button type="submit" style="padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#000;cursor:pointer">إرسال</button>
+          <div id="formMsg" class="muted small"></div>
+        </div>
+      </form>
+
+      <div style="margin-top:12px" class="card-item">
+        <h3>قنوات تواصل المنظمات</h3>
+        <p class="small">روابط سريعة لصفحات التواصل الرسمية.</p>
+        <ul>
+          <li><a href="https://www.facebook.com/AmnestyInternational" target="_blank">Amnesty - Facebook</a></li>
+          <li><a href="https://twitter.com/hrw" target="_blank">HRW - Twitter</a></li>
+          <li><a href="https://www.instagram.com/ohchr/" target="_blank">OHCHR - Instagram</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="container">
+      © 2025 — بوابة حقوق الإنسان. جميع الحقوق محفوظة.
+    </footer>
+
+    <button id="toTop" title="الرجوع للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+  </main>
+
+  <script>
+    // Theme toggle (dark/light)
+    const themeBtn = document.getElementById('themeBtn');
+    const body = document.body;
+    themeBtn.addEventListener('click', () => {
+      const current = body.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+    });
+
+    // News slider logic
+    let slideIndex = 0;
+    const slidesEl = document.getElementById('newsSlides');
+    function showSlide(i){
+      const slides = slidesEl.children;
+      if(i < 0) slideIndex = slides.length - 1;
+      if(i >= slides.length) slideIndex = 0;
+      slidesEl.style.transform = 'translateX(' + (slideIndex * 100) + '%)';
+    }
+    function nextSlide(){ slideIndex++; showSlide(slideIndex); }
+    function prevSlide(){ slideIndex--; showSlide(slideIndex); }
+    // auto advance
+    setInterval(() => { slideIndex++; showSlide(slideIndex); }, 8000);
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
+      const a = q.nextElementSibling;
+      const open = a.style.display === 'block';
+      document.querySelectorAll('.faq-a').forEach(x => x.style.display = 'none');
+      if(!open) a.style.display = 'block';
+    }));
+
+    // Back to top visibility
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.style.display = window.scrollY > 400 ? 'block' : 'none';
+    });
+
+    // Simple search (highlights sections containing the keyword in their text)
+    function doSearch(q){
+      q = q.trim();
+      if(!q) return document.querySelectorAll('section.card, section.hero').forEach(s => s.style.display = '');
+      const sections = document.querySelectorAll('section.card, section.hero');
+      sections.forEach(s => {
+        const text = s.innerText || s.textContent;
+        s.style.display = text.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+      });
+    }
+
+    // Contact form (demo — store locally)
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      const data = {name,email,subject,message,date:new Date().toISOString()};
+      // store in localStorage (demo)
+      const arr = JSON.parse(localStorage.getItem('hr_messages') || '[]');
+      arr.push(data);
+      localStorage.setItem('hr_messages', JSON.stringify(arr));
+      document.getElementById('formMsg').innerText = 'تم الإرسال (عرض تجريبي - محفوظ محليًا)';
+      setTimeout(() => document.getElementById('formMsg').innerText = '', 4000);
+      document.getElementById('contactForm').reset();
+    }
+
+    // Chart (statistics)
+    const ctx = document.getElementById('statsChart');
+    if(ctx){
+      const chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['التوعية','التشريع','دعم منظمات','خراب/نزاعات'],
+          datasets: [{ data: [35,25,25,15], hoverOffset:4 }]
+        },
+        options: {
+          responsive:true,
+          plugins: { legend: { position: 'bottom', labels: { color: getComputedStyle(document.body).getPropertyValue('--text') } } }
+        }
+      });
+    }
+
+    // Initial reveal for slider
+    showSlide(0);
+  </script>
+</body>
+</html>
